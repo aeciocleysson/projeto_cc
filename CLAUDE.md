@@ -23,4 +23,4 @@ There is no test suite.
 - `next.config.ts` enables `cacheComponents` and `partialPrefetching`, which affect how data fetching and caching work in server components.
 - Tailwind is wired through `@tailwindcss/turbopack` in `next.config.ts` (there is no `postcss.config.*`). Styles are imported via `src/app/globals.css`.
 - With `cacheComponents`, non-deterministic values such as `new Date()` in a server component fail the build; use a constant, `"use cache"` or a client component.
-- The directory is not a git repository.
+- Git repository on branch `main`, remote `origin` = https://github.com/aeciocleysson/projeto_cc.

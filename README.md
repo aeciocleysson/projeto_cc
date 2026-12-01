@@ -1,8 +1,22 @@
-# Projeto1
+# PetAmigo — Projeto1
 
-Aplicação web construída com **Next.js 16** (App Router), **TypeScript** e **Tailwind CSS 4**.
+Landing page de um petshop fictício, a **PetAmigo**, construída com **Next.js 16** (App Router), **TypeScript** e **Tailwind CSS 4**.
 
-> Estado atual: a página inicial (`src/app/page.tsx`) é uma landing page simples de um petshop fictício, a "PetAmigo", com header, hero, serviços, sobre, depoimentos, contato e rodapé.
+Repositório: [github.com/aeciocleysson/projeto_cc](https://github.com/aeciocleysson/projeto_cc)
+
+## Sobre a página
+
+A rota `/` (`src/app/page.tsx`) é uma página única em português com as seções:
+
+- **Header** fixo com navegação por âncoras
+- **Hero** com o botão "Agendar banho e tosa"
+- **Serviços** (`#servicos`) — banho e tosa, veterinário, hotelzinho, loja e rações
+- **Sobre** (`#sobre`) com números da loja (anos de história, pets atendidos, nota dos clientes)
+- **Depoimentos** de clientes
+- **Contato** (`#contato`)
+- **Rodapé**
+
+O conteúdo é estático, definido em arrays constantes no próprio `page.tsx`. A página usa emojis no lugar de imagens e tem suporte a modo escuro.
 
 ## Stack
 
@@ -17,17 +31,20 @@ Aplicação web construída com **Next.js 16** (App Router), **TypeScript** e **
 
 ## Pré-requisitos
 
-- Node.js compatível com Next.js 16 (use uma versão LTS recente)
+- Node.js compatível com o Next.js 16 (use uma versão LTS recente)
 - npm
+- Git
 
 ## Como começar
 
 ```bash
+git clone https://github.com/aeciocleysson/projeto_cc.git
+cd projeto_cc
 npm install
 npm run dev
 ```
 
-Abra [http://localhost:3000](http://localhost:3000) no navegador. A página recarrega automaticamente ao editar os arquivos.
+Abra [http://localhost:3000](http://localhost:3000) no navegador. A página recarrega sozinha quando você edita os arquivos.
 
 ## Scripts
 
@@ -43,14 +60,17 @@ Não há suíte de testes configurada.
 ## Estrutura do projeto
 
 ```
-Projeto1/
+projeto_cc/
 ├── src/
 │   └── app/
-│       ├── layout.tsx      # Layout raiz (fontes Geist, metadata)
-│       ├── page.tsx        # Página inicial (rota "/")
-│       ├── globals.css     # Estilos globais e import do Tailwind
+│       ├── layout.tsx      # Layout raiz (lang pt-BR, fontes Geist, metadata)
+│       ├── page.tsx        # Landing page da PetAmigo (rota "/")
+│       ├── globals.css     # Estilos globais, Tailwind e cores da marca
 │       └── favicon.ico
 ├── public/                 # Arquivos estáticos
+├── .claude/skills/         # Skills do Claude Code (frontend-design)
+├── .agents/skills/         # Cópia das skills para outros agentes
+├── skills-lock.json        # Versão travada das skills instaladas
 ├── next.config.ts          # Configuração do Next.js e do Tailwind
 ├── eslint.config.mjs       # Configuração do ESLint
 ├── tsconfig.json           # Alias @/* -> src/*
@@ -63,6 +83,7 @@ Projeto1/
 - **Alias de import:** `@/*` aponta para `src/*`.
 - **`next.config.ts`:** habilita `cacheComponents` e `partialPrefetching`, que afetam como dados e cache funcionam em Server Components.
 - **Tailwind:** integrado pelo `@tailwindcss/turbopack` no `next.config.ts` (não há `postcss.config.*`). Os estilos são importados em `src/app/globals.css`.
+- **Cores da marca:** `brand` (`#ea580c`) e `brand-dark` (`#c2410c`), definidas em `globals.css` e usadas como `bg-brand`, `text-brand` etc.
 - **Fontes:** Geist e Geist Mono, carregadas com `next/font/google` em `layout.tsx`.
 
 ## Observações
