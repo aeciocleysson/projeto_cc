@@ -1,3 +1,6 @@
+import Image from "next/image";
+import Chat from "./chat";
+
 const nav = [
   { href: "#servicos", label: "Serviços" },
   { href: "#sobre", label: "Sobre" },
@@ -25,6 +28,14 @@ const servicos = [
     titulo: "Loja e rações",
     texto: "Rações, petiscos, brinquedos e acessórios das melhores marcas.",
   },
+];
+
+const galeria = [
+  { foto: "/pets/mel.jpg", nome: "Mel", legenda: "Golden depois do banho", alt: "Cachorro golden retriever" },
+  { foto: "/pets/mimi.jpg", nome: "Mimi", legenda: "Gata no hotelzinho", alt: "Gato doméstico de frente" },
+  { foto: "/pets/thor.jpg", nome: "Thor", legenda: "Passeio da tarde", alt: "Cachorro correndo com uma bola" },
+  { foto: "/pets/bolinha.jpg", nome: "Bolinha", legenda: "Check-up em dia", alt: "Coelho sobre a grama" },
+  { foto: "/pets/loro.jpg", nome: "Loro", legenda: "Visita ao veterinário", alt: "Arara-azul" },
 ];
 
 const numeros = [
@@ -115,6 +126,35 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="galeria" className="mx-auto max-w-5xl scroll-mt-16 px-6 py-20">
+          <h2 className="text-center text-3xl font-bold">Galeria de pets</h2>
+          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-5">
+            {galeria.map((p) => (
+              <figure key={p.nome} className="overflow-hidden rounded-2xl border border-black/10 dark:border-white/15">
+                <div className="relative aspect-square">
+                  <Image src={p.foto} alt={p.alt} fill sizes="(min-width: 768px) 200px, 50vw" className="object-cover" />
+                </div>
+                <figcaption className="p-3 text-center">
+                  <p className="font-semibold">{p.nome}</p>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400">{p.legenda}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-6 text-center text-xs text-zinc-500">
+            Fotos: Wikimedia Commons, licença{" "}
+            <a
+              href="https://creativecommons.org/licenses/by-sa/4.0/"
+              className="underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              CC BY-SA
+            </a>
+            .
+          </p>
+        </section>
+
         <section id="sobre" className="scroll-mt-16 bg-amber-50 dark:bg-zinc-900">
           <div className="mx-auto max-w-5xl px-6 py-20">
             <h2 className="text-center text-3xl font-bold">Sobre a PetAmigo</h2>
@@ -172,6 +212,7 @@ export default function Home() {
       <footer className="border-t border-black/5 py-6 text-center text-sm text-zinc-500 dark:border-white/10">
         © 2026 Pet Amigo. Todos os direitos reservados.
       </footer>
+      <Chat />
     </>
   );
 }
