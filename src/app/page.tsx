@@ -5,6 +5,7 @@ import { Icon, Paw, type IconName } from "./icons";
 const nav = [
   { href: "#servicos", label: "Serviços" },
   { href: "#sobre", label: "Sobre" },
+  { href: "#como-chegar", label: "Como chegar" },
   { href: "#contato", label: "Contato" },
 ];
 
@@ -62,16 +63,24 @@ const depoimentos = [
 
 const whatsapp = "https://wa.me/5511999999999";
 
+const endereco = "Rua Prefeito Vitor Fatin, 37 – Sabará, MG";
+const mapaBusca = encodeURIComponent(endereco);
+
+const chegada: { icone: IconName; titulo: string; texto: string }[] = [
+  { icone: "local", titulo: "Endereço", texto: endereco },
+  { icone: "relogio", titulo: "Horário", texto: "Seg a sáb, das 8h às 19h" },
+];
+
 export default function Home() {
   return (
     <>
       <header className="sticky top-0 z-10 border-b border-line bg-background/90 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-2">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-4 px-6 py-2 sm:justify-between">
           <a href="#" className="flex min-h-11 items-center gap-2 text-xl font-extrabold text-brand">
             <Paw className="size-6" />
             Pet Amigo
           </a>
-          <nav aria-label="Principal" className="flex gap-1 text-sm font-semibold sm:gap-3">
+          <nav aria-label="Principal" className="flex flex-wrap justify-center gap-1 text-sm font-semibold sm:gap-3">
             {nav.map((item) => (
               <a
                 key={item.href}
@@ -209,6 +218,43 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="como-chegar" className="mx-auto max-w-5xl scroll-mt-16 px-6 py-20">
+          <h2 className="text-center text-3xl font-extrabold">Como chegar</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            <div className="rounded-3xl border border-line bg-card p-6 shadow-clay">
+              <dl className="space-y-5">
+                {chegada.map((c) => (
+                  <div key={c.titulo}>
+                    <dt className="flex items-center gap-2 font-bold">
+                      <Icon name={c.icone} className="size-5 shrink-0 text-care dark:text-teal-300" />
+                      {c.titulo}
+                    </dt>
+                    <dd className="mt-1 text-muted">{c.texto}</dd>
+                  </div>
+                ))}
+              </dl>
+              <a
+                href={`https://www.google.com/maps/dir/?api=1&destination=${mapaBusca}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-7 font-bold text-white transition-colors duration-200 hover:bg-brand-dark"
+              >
+                Traçar rota
+                <span className="sr-only"> no Google Maps (abre em nova aba)</span>
+              </a>
+            </div>
+            <div className="overflow-hidden rounded-3xl border border-line bg-surface shadow-clay md:col-span-2">
+              <iframe
+                src={`https://www.google.com/maps?q=${mapaBusca}&output=embed`}
+                title={`Mapa com a localização: ${endereco}`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="block h-80 w-full border-0"
+              />
+            </div>
+          </div>
+        </section>
+
         <section id="contato" className="scroll-mt-16 bg-brand-dark text-white">
           <div className="mx-auto max-w-5xl px-6 py-20 text-center">
             <h2 className="text-3xl font-extrabold">Agende uma visita</h2>
@@ -216,7 +262,7 @@ export default function Home() {
             <ul className="mx-auto mt-8 inline-block space-y-3 text-left">
               <li className="flex items-center gap-3">
                 <Icon name="local" className="size-5 shrink-0" />
-                Rua dos Pets, 123 – Centro
+                {endereco}
               </li>
               <li className="flex items-center gap-3">
                 <Icon name="telefone" className="size-5 shrink-0" />
