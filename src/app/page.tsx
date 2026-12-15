@@ -63,7 +63,7 @@ const depoimentos = [
 
 const whatsapp = "https://wa.me/5511999999999";
 
-const endereco = "Rua Prefeito Vitor Fatin, 37";
+const endereco = "Rua Prefeito Vitor Fatin, 37 – Sabará, MG";
 const mapaBusca = encodeURIComponent(endereco);
 
 const chegada: { icone: IconName; titulo: string; texto: string }[] = [
